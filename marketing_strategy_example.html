@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Growth Ecosystem Strategy</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Valve.fi Inspired Palette */
+            --color-ebony: #0f1623;   
+            --color-riptide: #91ebc7; 
+            --color-white: #ffffff;
+            --color-gray-light: #e2e4e6;
+            --color-gray-medium: #8b9bb4;
+            --color-gray-dark: #1c2533;
+            --color-border: rgba(145, 235, 199, 0.15);
+            
+            --font-main: 'Epilogue', sans-serif;
+            --container-width: 1100px;
+            --spacing-section: 6rem;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--color-ebony);
+            color: var(--color-white);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4, h5 { font-weight: 700; line-height: 1.1; color: var(--color-white); }
+        h1 { font-size: 3.5rem; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+        h2 { 
+            font-size: 2.25rem; 
+            letter-spacing: -0.01em; 
+            margin-bottom: 2.5rem; 
+            padding-bottom: 1.5rem; 
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        h3 { font-size: 1.25rem; color: var(--color-riptide); margin-bottom: 1rem; }
+        h4 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-gray-medium); margin-bottom: 0.5rem; }
+
+        p { margin-bottom: 1.5rem; color: var(--color-gray-light); font-size: 1.05rem; max-width: 80ch; }
+        strong { font-weight: 600; color: var(--color-white); }
+        em { color: var(--color-riptide); font-style: normal; }
+
+        /* LAYOUT */
+        .container { max-width: var(--container-width); margin: 0 auto; padding: 0 2rem; }
+        section { padding: var(--spacing-section) 0; }
+        section:nth-child(even) { background-color: rgba(255,255,255,0.02); }
+
+        /* HEADER */
+        header { 
+            padding: 1.5rem 0; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            position: sticky; 
+            top: 0; 
+            background: rgba(15, 22, 35, 0.95); 
+            z-index: 1000; 
+            backdrop-filter: blur(10px);
+        }
+        .nav-bar { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.05em; }
+        .logo span { color: var(--color-riptide); }
+        .toc-btn { cursor: pointer; font-size: 0.9rem; color: var(--color-riptide); border-bottom: 1px solid transparent; }
+        .toc-btn:hover { border-bottom-color: var(--color-riptide); }
+
+        /* COMPONENTS */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 3rem; }
+        
+        .card { 
+            background: var(--color-gray-dark); 
+            padding: 2.5rem; 
+            border-left: 3px solid var(--color-riptide); 
+            height: 100%;
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { font-size: 1.1rem; color: var(--color-white); margin-bottom: 0.5rem; }
+        .card p { font-size: 0.95rem; margin-bottom: 0; }
+
+        .kpi-tile {
+            background: rgba(145, 235, 199, 0.05);
+            border: 1px solid var(--color-border);
+            padding: 2rem;
+            text-align: left;
+        }
+        .kpi-value { font-size: 2rem; font-weight: 700; color: var(--color-riptide); line-height: 1.2; margin: 10px 0; }
+        .kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-gray-medium); }
+
+        ul { list-style: none; margin-bottom: 1.5rem; }
+        ul li { 
+            position: relative; 
+            padding-left: 2rem; 
+            margin-bottom: 0.75rem; 
+            color: var(--color-gray-light); 
+        }
+        ul li::before { 
+            content: "→"; 
+            position: absolute; 
+            left: 0; 
+            color: var(--color-riptide); 
+        }
+        ol { margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--color-gray-light); }
+        ol li { margin-bottom: 0.75rem; padding-left: 0.5rem; }
+
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .data-table th { text-align: left; padding: 1rem; border-bottom: 2px solid var(--color-riptide); color: var(--color-white); font-size: 0.9rem; text-transform: uppercase;}
+        .data-table td { padding: 1rem; border-bottom: 1px solid var(--color-border); color: var(--color-gray-light); font-size: 0.95rem; vertical-align: top; }
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .timeline-item { 
+            border-left: 2px solid var(--color-riptide); 
+            padding-left: 2rem; 
+            margin-bottom: 3rem; 
+            position: relative; 
+        }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -6px; top: 0; 
+            width: 10px; height: 10px; background: var(--color-ebony); 
+            border: 2px solid var(--color-riptide); border-radius: 50%;
+        }
+        .timeline-date { 
+            display: inline-block; 
+            background: rgba(145, 235, 199, 0.1); 
+            color: var(--color-riptide); 
+            padding: 4px 8px; 
+            font-size: 0.8rem; 
+            font-family: monospace; 
+            margin-bottom: 0.5rem; 
+        }
+
+        .hero-section { padding-top: 8rem; padding-bottom: 6rem; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+        
+        .agent-badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 12px;
+            border: 1px solid var(--color-gray-medium);
+            border-radius: 50px;
+            color: var(--color-gray-medium);
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.75rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-bar">
+            <div class="logo">VALVE<span>.</span>STRATEGY</div>
+            <div class="toc-btn" onclick="window.scrollTo(0,0)">v2 - 2023-10-27</div>
+        </div>
+    </header>
+
+    <!-- SECTION 1: COVER -->
+    <section id="cover">
+        <div class="container hero-section">
+            <h4>Valve Branding Oy</h4>
+            <h1>Unified Growth Ecosystem: Valve x Advance B2B Integration Strategy</h1>
+            <h3 style="color:var(--color-gray-light); font-weight:400;">Time Horizon: 12-24 Months</h3>
+            
+            <div style="margin-top:2rem; padding:2rem; border-top:1px solid var(--color-border); display:inline-block; max-width: 800px;">
+                <p>This document outlines the strategic path for Valve to leverage the acquisition of Advance B2B. By marrying high-level brand strategy (The Heart) with HubSpot technical mastery (The Brain), Valve aims to become the dominant B2B growth partner in Northern Europe.</p>
+                <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <span class="agent-badge">Focus: Post-acquisition synergy</span>
+                    <span class="agent-badge">Market: Finland, Sweden, Denmark</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: EXECUTIVE SUMMARY -->
+    <section id="exec_summary">
+        <div class="container">
+            <h2>Executive Summary</h2>
+            <div class="grid-2">
+                <div>
+                    <p>Valve stands at a pivotal moment. The acquisition of Advance B2B has transformed the agency's capabilities, creating a powerhouse that integrates world-class creative strategy with deep technical HubSpot mastery.</p>
+                    <p><strong>Strategic North Star:</strong> To be recognized as the premier 'Brand-Led Growth Ecosystem' for B2B tech and service companies in Northern Europe.</p>
+                    <p><strong>The Core Commercial Lever: The Stakeholder Pivot.</strong><br>Our primary path to revenue growth is not merely upselling existing contacts but pivoting the conversation. We must move from selling tactical services to Brand Managers toward selling unified growth infrastructure to CROs and CEOs.</p>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:1.5rem;">
+                    <div class="card">
+                        <h3>Shift from 'Revenue Engine' to 'Growth Ecosystem'</h3>
+                        <p>Moving from mechanistic execution to organic, sustainable growth.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Primary Lever: The 'Stakeholder Pivot'</h3>
+                        <p>Shift sales focus from mid-management to C-Suite (CROs/CEOs).</p>
+                    </div>
+                    <div class="card">
+                        <h3>Differentiation</h3>
+                        <p>The intersection of Heart (Brand) and Brain (Tech).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: COMPANY CONTEXT -->
+    <section id="company_overview_business_context">
+        <div class="container">
+            <h2>Company & Business Context</h2>
+            <div class="grid-2">
+                <div>
+                    <p>Valve operates as a full-service B2B agency. The acquisition shifts the business model from a project-heavy creative shop to a hybrid recurring-revenue model. Success depends on balancing the portfolio to stabilize cash flow while maintaining a target Gross Margin of 50%+.</p>
+                    <ul>
+                        <li><strong>Margin & Revenue Mix:</strong> The strategy leverages Brand Strategy (High Margin, Project-based) as the entry wedge, and MarTech/HubSpot (Lower Margin, High Lifetime Value) as the retention engine.</li>
+                        <li><strong>Strategic Context:</strong> We are currently two distinct vendors sharing a P&L. The goal is to operationalize the synergy without eroding the margins of the creative business or stalling the velocity of the technical business.</li>
+                    </ul>
+                </div>
+                <div>
+                     <div class="kpi-tile">
+                        <span class="kpi-label">Financial Goal</span>
+                        <div class="kpi-value">Optimize Blended Margin</div>
+                        <p style="font-size: 0.9rem; margin:0;">Pairing high-margin strategy with high-LTV ops.</p>
+                    </div>
+                    <br>
+                    <div class="kpi-tile">
+                        <span class="kpi-label">Key Asset</span>
+                        <div class="kpi-value">Platinum/Diamond HubSpot</div>
+                        <p style="font-size: 0.9rem; margin:0;">Combined with award-winning creative expertise.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: MARKET OVERVIEW -->
+    <section id="market_overview_trends">
+        <div class="container">
+            <h2>Market Overview & Trends</h2>
+            <p>The Nordic B2B agency market is consolidating. Clients are fatigued by fragmented vendor ecosystems and are seeking integrated partners who can prove ROI.</p>
+            <div class="grid-3" style="margin-top:2rem;">
+                <div class="card">
+                    <h3>MarTech Saturation</h3>
+                    <p>Clients have the tools (HubSpot) but lack the strategy to use them effectively.</p>
+                </div>
+                <div class="card">
+                    <h3>The AI Shift</h3>
+                    <p>Agencies are expected to lead on AI implementation in marketing ops, not just talk about it.</p>
+                </div>
+                <div class="card">
+                    <h3>Revenue Attribution</h3>
+                    <p>Marketing directors are under extreme pressure to prove contribution to pipeline.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: PERSONAS -->
+    <section id="icp_personas">
+        <div class="container">
+            <h2>Ideal Customer Profile</h2>
+            <p><strong>Primary Segment:</strong> B2B Tech/SaaS and Industrial Service companies in Northern Europe with revenue €10M-€100M.</p>
+            <div class="grid-2" style="margin-top:2rem;">
+                <div class="card">
+                    <h4>Persona A</h4>
+                    <h3 style="color:#fff;">The Modernizing Marketing Director</h3>
+                    <p>Struggling to prove ROI to the board. Has a messy HubSpot portal and disjointed content. Needs technical rescue and a content strategy that actually converts.</p>
+                    <br>
+                    <p><strong>Trigger:</strong> Failed CRM implementations.</p>
+                </div>
+                <div class="card">
+                    <h4>Persona B</h4>
+                    <h3 style="color:#fff;">The Expansion-Focused CEO</h3>
+                    <p>Looking to enter new European markets. Feels their current brand looks 'small' or 'local'. Needs a strategic overhaul to compete globally. This is the primary target for the 'Stakeholder Pivot'.</p>
+                    <br>
+                    <p><strong>Trigger:</strong> International expansion requiring English-first branding.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: CURRENT STATE -->
+    <section id="current_state_marketing_sales">
+        <div class="container">
+            <h2>Current Marketing & Sales State</h2>
+            <div class="grid-2">
+                <div>
+                    <p><strong>Current State:</strong> Valve and Advance B2B currently operate with distinct marketing funnels and sales motions. 'Cross-selling' is ad-hoc rather than systemic.</p>
+                    <ul>
+                        <li><strong>Strengths:</strong> High organic traffic on legacy Advance B2B assets; strong creative reputation on Valve assets.</li>
+                        <li><strong>Weaknesses:</strong> Lack of unified attribution; cultural hesitation to sell the full suite.</li>
+                    </ul>
+                </div>
+                <div class="kpi-tile">
+                    <span class="kpi-label">Immediate Priority</span>
+                    <div class="kpi-value">Data Baseline</div>
+                    <p>Exact CAC per business line, churn rate by service type, and current client overlap percentage must be baselined immediately.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: DIAGNOSIS -->
+    <section id="key_insights_diagnosis">
+        <div class="container">
+            <h2>Problem Diagnosis & Key Insights</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>A Crisis of Conviction</h3>
+                    <p>The primary barrier to growth is not market demand, but internal belief. Legacy teams do not yet fully trust or understand the 'other side's' capabilities.</p>
+                </div>
+                <div class="card">
+                    <h3>The 'Two-Brain' Disconnect</h3>
+                    <p>The market perceives fragmentation because the internal teams still operate in silos. We are currently two hemispheres of a brain that aren't firing together.</p>
+                </div>
+                <div class="card">
+                    <h3>The Stakeholder Pivot Requirement</h3>
+                    <p>Brand budgets are emotional; RevOps budgets are structural. To cross-sell, we must pivot to the C-Suite/CRO who holds the mandate for systemic growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: OBJECTIVES -->
+    <section id="strategic_objectives">
+        <div class="container">
+            <h2>Strategic Objectives</h2>
+            <div class="grid-3">
+                <div class="kpi-tile">
+                    <span class="kpi-label">Objective 1 (0-6 Months)</span>
+                    <div class="kpi-value">Brand Unification</div>
+                    <p>Launch unified identity. Goal: Solve the Crisis of Conviction internally.</p>
+                </div>
+                <div class="kpi-tile">
+                    <span class="kpi-label">Objective 2 (6-12 Months)</span>
+                    <div class="kpi-value">Cross-Sell Velocity</div>
+                    <p>Achieve 30% of new revenue from existing clients adopting cross-functional services.</p>
+                </div>
+                <div class="kpi-tile">
+                    <span class="kpi-label">Objective 3 (12-24 Months)</span>
+                    <div class="kpi-value">Nordic Expansion</div>
+                    <p>Enter Sweden and Denmark. High HubSpot market maturity and English business language acceptance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: BRAND POSITIONING -->
+    <section id="brand_positioning_value_prop">
+        <div class="container">
+            <h2>Brand Positioning & Value Proposition</h2>
+            <blockquote style="font-size:1.5rem; border-left:4px solid var(--color-riptide); padding-left:2rem; margin-bottom:2rem; color: var(--color-white);">
+                "The Heart of a Creative Agency. The Brain of a MarTech Consultancy. One Unified Pulse."
+            </blockquote>
+            <p><strong>Positioning Statement:</strong> For ambitious B2B companies in Northern Europe, Valve is the strategic partner that engineers your technology to serve your story, ensuring that scale never compromises brand integrity.</p>
+            
+            <div class="grid-3" style="margin-top:2rem;">
+                <div class="card">
+                    <h3>Unmatched Depth</h3>
+                    <p>HubSpot technical depth (Advance heritage).</p>
+                </div>
+                <div class="card">
+                    <h3>Creative Storytelling</h3>
+                    <p>Award-winning creative storytelling (Valve heritage).</p>
+                </div>
+                <div class="card">
+                    <h3>Human-Centricity</h3>
+                    <p>Nordic Human-Centricity in a data-driven world.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: MESSAGING -->
+    <section id="messaging_narrative_framework">
+        <div class="container">
+            <h2>Messaging & Narrative Framework</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Pillar 1: Brand is the Source Code</h3>
+                    <p>Technology is the amplifier, but Brand is the signal. We don't just optimize funnels; we ensure the story surviving the funnel is worth hearing.</p>
+                </div>
+                <div class="card">
+                    <h3>Pillar 2: Infrastructure for Imagination</h3>
+                    <p>Creativity without distribution is invisible; Tech without soul is spam. We build HubSpot environments that protect, not constrain, brand guidelines.</p>
+                </div>
+                <div class="card">
+                    <h3>Pillar 3: Nordic Pragmatism, Global Ambition</h3>
+                    <p>Honest data. Clean design. No vanity metrics. Helping local champions become European leaders without losing their identity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 11: CHANNEL STRATEGY -->
+    <section id="channel_strategy_overview">
+        <div class="container">
+            <h2>Channel Strategy Overview</h2>
+            <p>We will adopt a 'Safety First' migration strategy paired with aggressive targeted outreach. The priority is protecting existing lead flow while pivoting to higher-value targets.</p>
+            <table class="data-table">
+                <thead><tr><th>Channel</th><th>Strategy / Role</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Paid Media 'Bridge'</strong></td>
+                        <td>A mandatory budget allocation to Google Ads and LinkedIn to protect lead flow during the SEO volatility of the domain migration.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Account-Based Marketing (ABM)</strong></td>
+                        <td>High-touch 'Target 50' campaign targeting C-Suite decision-makers in the Industrial/SaaS sectors.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Organic Search (SEO)</strong></td>
+                        <td>Long-term play to transfer Advance B2B's authority to Valve.fi.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 12: CHANNEL TACTICS -->
+    <section id="channel_by_channel_strategy">
+        <div class="container">
+            <h2>Channel Tactics</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Paid Media (The Bridge)</h3>
+                    <p>Bid aggressively on 'HubSpot Partner' and 'Inbound Agency' keywords. This buys time for the SEO migration to settle and ensures pipeline continuity.</p>
+                </div>
+                <div class="card">
+                    <h3>ABM (The 'Target 50')</h3>
+                    <p>6-week sprint targeting CEOs: 1) LinkedIn Warm-up, 2) Physical Direct Mail (Book/Report), 3) Loom Video Audit, 4) Sales Outreach.</p>
+                </div>
+                <div class="card">
+                    <h3>Content/SEO</h3>
+                    <p>Create 'The Ultimate Guide to B2B Growth in 2025'—a pillar page strategy connecting brand strategy to CRM execution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 13: LEAD MANAGEMENT -->
+    <section id="lead_management_sales_alignment">
+        <div class="container">
+            <h2>Lead Management & Sales Alignment</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Operational Rigor</h3>
+                    <p><strong>Lead Handoff:</strong> Implement a rigid MQL definition that requires both fit (Company Size/Tech Stack) and intent. No 'contact us' form fills are passed without qualification.</p>
+                </div>
+                <div>
+                    <h3>Sales Enablement: The 'Unified Growth Academy'</h3>
+                    <ul>
+                        <li><strong>Module 1: Capabilities Matrix.</strong> Brand for Techies / Tech for Creatives.</li>
+                        <li><strong>Module 2: The Stakeholder Pivot.</strong> How to identify the C-Level buyer and pivot the conversation from project to platform.</li>
+                        <li><strong>Certification:</strong> Written exam + Live pitch simulation required to lead integrated accounts.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 14: CAMPAIGNS -->
+    <section id="content_campaign_themes">
+        <div class="container">
+            <h2>Content & Campaign Themes</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Theme 1: 'The Marriage of Art and Science'</h3>
+                    <p>Case studies showing how a rebrand + HubSpot implementation led to 2x revenue. Real numbers, real struggle, real success.</p>
+                </div>
+                <div class="card">
+                    <h3>Theme 2: 'RevOps Reality Check'</h3>
+                    <p>Technical deep dives into data cleanliness, attribution, and AI automation. Demonstrate the 'Brain' capability.</p>
+                </div>
+                <div class="card">
+                    <h3>Hero Campaign</h3>
+                    <p>'The State of Nordic B2B Growth'. A proprietary research report surveying regional Marketing Directors, used as a lead magnet to build authority.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 15: PLG MOTIONS -->
+    <section id="product_led_growth_motions">
+        <div class="container">
+            <h2>Service-Led Growth Motions</h2>
+            <p>Productizing entry-level services to lower the barrier to entry and facilitate the 'Stakeholder Pivot'.</p>
+            <div class="grid-2" style="margin-top:2rem;">
+                <div class="card">
+                    <h3>Technical Entry: 'HubSpot Portal Audit'</h3>
+                    <p>Identifies data mess and process breaks. Acts as a hook for ops retainers.</p>
+                </div>
+                <div class="card">
+                    <h3>Strategic Entry: 'Brand Health Check'</h3>
+                    <p>Identifies narrative gaps and inconsistency. Acts as a hook for creative projects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 16: ROADMAP -->
+    <section id="execution_roadmap">
+        <div class="container">
+            <h2>Execution Roadmap</h2>
+            <div style="border-left: 1px solid var(--color-border); padding-left: 2rem;">
+                <div class="timeline-item">
+                    <span class="timeline-date">Phase 1 (Months 1-3)</span>
+                    <h3 style="color:#fff; margin-top:0.5rem;">Foundation & Alignment</h3>
+                    <p>Launch 'Unified Growth Academy'. Execute Paid Media Bridge setup. Data Action: Calculate specific CAC, Churn, and Client Overlap baselines.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">Phase 2 (Months 4-9)</span>
+                    <h3 style="color:#fff; margin-top:0.5rem;">The Unified Launch</h3>
+                    <p>Launch new unified website. Publish 'State of Nordic B2B' research. Execute full database segmentation for the 'Target 50' ABM campaign.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">Phase 3 (Months 10+)</span>
+                    <h3 style="color:#fff; margin-top:0.5rem;">Scale & Expansion</h3>
+                    <p>Localize assets for Sweden/Denmark. Launch Advanced AI Ops service tier.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 17: RESOURCES -->
+    <section id="resources_operating_model">
+        <div class="container">
+            <h2>Resources & Operating Model</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>The Growth Team</h3>
+                    <p>A dedicated internal squad (Marketing Lead, Content Manager, Ops Specialist) treating Valve as their #1 client. Ring-fenced from client work.</p>
+                </div>
+                <div class="card">
+                    <h3>Internal Culture Mantra</h3>
+                    <p>'Two Hemispheres, One Brain.' We explicitly celebrate the tension between creative chaos and structured data as our competitive advantage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 18: MEASUREMENT -->
+    <section id="measurement_kpis">
+        <div class="container">
+            <h2>Measurement & KPIs</h2>
+            <div class="kpi-tile" style="margin-bottom: 2rem; text-align: center;">
+                <span class="kpi-label">North Star Metric</span>
+                <div class="kpi-value">Unified Pipeline Revenue</div>
+                <p>New Business + Cross-Sell</p>
+            </div>
+            <div class="grid-3">
+                <div class="kpi-tile">
+                    <span class="kpi-label">Commercial</span>
+                    <div class="kpi-value">30%</div>
+                    <p>Cross-Sell Penetration</p>
+                </div>
+                <div class="kpi-tile">
+                    <span class="kpi-label">Marketing Health</span>
+                    <div class="kpi-value">>95%</div>
+                    <p>Organic Traffic Retention (Post-Migration)</p>
+                </div>
+                <div class="kpi-tile">
+                    <span class="kpi-label">Culture Integration</span>
+                    <div class="kpi-value">&lt;10%</div>
+                    <p>eNPS Alignment Gap</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 19: EXPERIMENTS -->
+    <section id="experimentation_plan">
+        <div class="container">
+            <h2>Experimentation Plan</h2>
+            <table class="data-table">
+                <thead><tr><th>Experiment</th><th>Hypothesis / Plan</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Experiment 1: The Unified Pitch</strong></td>
+                        <td>Split-test sales decks on cold leads (Brand-led intro vs. Tech-led intro vs. Unified intro) to determine the strongest hook for different personas.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Experiment 2: Migration 'Canary' Test</strong></td>
+                        <td>Migrate a single high-traffic, low-commercial-value sub-folder first to test redirect latency and ranking impact before full site migration.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 20: RISKS -->
+    <section id="risk_assessment_mitigation">
+        <div class="container">
+            <h2>Risk Assessment & Mitigation</h2>
+            <table class="data-table">
+                <thead><tr><th>Risk</th><th>Mitigation Strategy</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Culture Clash & Talent Bleed</strong></td>
+                        <td>'Unified Growth Academy' and monitoring eNPS gaps. If the eNPS gap exceeds 15%, immediate leadership intervention is triggered.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SEO Traffic Loss</strong></td>
+                        <td>Strict 301 mapping validation and a <strong>'Red Button' rollback protocol</strong>: if organic traffic drops >20% within 72h of launch, revert immediately.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Positioning Confusion</strong></td>
+                        <td>Maintain specialist landing pages while unifying the brand narrative.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 21: RECOMMENDATIONS -->
+    <section id="summary_recommendations">
+        <div class="container">
+            <h2>Summary of Key Recommendations</h2>
+            <div class="grid-2">
+                <div>
+                    <ol>
+                        <li><strong>Launch the 'Unified Growth Academy' (Phase 1):</strong> Certify teams to solve the 'Crisis of Conviction'.</li>
+                        <li><strong>Execute the 'Bridge' Strategy:</strong> Allocate budget for paid ads to protect leads during the SEO migration.</li>
+                        <li><strong>Pivot the Sales Motion:</strong> Train reps to cross-sell by reaching new stakeholders (pivot from Brand Manager to CRO).</li>
+                        <li><strong>Target Sweden & Denmark:</strong> Focus expansion efforts where the HubSpot/English fit is strongest.</li>
+                    </ol>
+                </div>
+                <div class="card">
+                    <h3>Immediate Actions</h3>
+                    <ul>
+                        <li>Launch internal certification.</li>
+                        <li>Set up 'Bridge' ad campaigns.</li>
+                        <li>Finalize SEO rollback protocols.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 22: APPENDICES -->
+    <section id="appendices">
+        <div class="container">
+            <h2>Appendices</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Technical SEO Migration Checklist</h3>
+                    <ul>
+                        <li>Crawl of legacy site (Advance B2B).</li>
+                        <li>1:1 301 Redirect Mapping.</li>
+                        <li>Staging Environment Test.</li>
+                        <li>Rollback Trigger: >20% Traffic Drop in 72h.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Unified Growth Academy Curriculum</h3>
+                    <p>Module 1: Brand Strategy for Techies.<br>Module 2: HubSpot Ops for Creatives.<br>Module 3: The Stakeholder Pivot Pitch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="padding: 4rem 0; color: var(--color-gray-medium); font-size: 0.85rem; border-top: 1px solid var(--color-border);">
+            <p style="margin:0;">&copy; 2023-2025 Valve Branding Oy. Confidential Strategic Document.</p>
+        </div>
+    </footer>
+</body>
+</html>
