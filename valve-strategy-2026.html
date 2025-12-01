@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valve 2026: High-Fidelity Revenue Strategy</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Valve.fi Inspired Palette */
+            --color-ebony: #0f1623;   
+            --color-riptide: #91ebc7; 
+            --color-white: #ffffff;
+            --color-gray-light: #e2e4e6;
+            --color-gray-medium: #8b9bb4;
+            --color-gray-dark: #1c2533;
+            --color-border: rgba(145, 235, 199, 0.15);
+            
+            --font-main: 'Epilogue', sans-serif;
+            --container-width: 1100px;
+            --spacing-section: 6rem;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--color-ebony);
+            color: var(--color-white);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4, h5 { font-weight: 700; line-height: 1.1; color: var(--color-white); }
+        h1 { font-size: 3.5rem; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+        h2 { 
+            font-size: 2.25rem; 
+            letter-spacing: -0.01em; 
+            margin-bottom: 2.5rem; 
+            padding-bottom: 1.5rem; 
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        h3 { font-size: 1.25rem; color: var(--color-riptide); margin-bottom: 1rem; }
+        h4 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-gray-medium); margin-bottom: 0.5rem; }
+
+        p { margin-bottom: 1.5rem; color: var(--color-gray-light); font-size: 1.05rem; max-width: 80ch; }
+        strong { font-weight: 600; color: var(--color-white); }
+        em { font-style: italic; color: var(--color-riptide); }
+
+        /* LAYOUT */
+        .container { max-width: var(--container-width); margin: 0 auto; padding: 0 2rem; }
+        section { padding: var(--spacing-section) 0; }
+        section:nth-child(even) { background-color: rgba(255,255,255,0.02); }
+
+        /* HEADER */
+        header { 
+            padding: 1.5rem 0; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            position: sticky; 
+            top: 0; 
+            background: rgba(15, 22, 35, 0.95); 
+            z-index: 1000; 
+            backdrop-filter: blur(10px);
+        }
+        .nav-bar { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.05em; }
+        .logo span { color: var(--color-riptide); }
+        .toc-btn { cursor: pointer; font-size: 0.9rem; color: var(--color-riptide); border-bottom: 1px solid transparent; }
+
+        /* COMPONENTS */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 3rem; }
+        
+        .card { 
+            background: var(--color-gray-dark); 
+            padding: 2rem; 
+            border-left: 3px solid var(--color-riptide); 
+            height: 100%;
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h4 { color: var(--color-riptide); margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .card p { font-size: 0.95rem; margin-bottom: 0; }
+
+        .kpi-tile {
+            background: rgba(145, 235, 199, 0.05);
+            border: 1px solid var(--color-border);
+            padding: 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .kpi-value { font-size: 2.5rem; font-weight: 700; color: var(--color-riptide); line-height: 1; margin: 10px 0; }
+        .kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-white); }
+
+        /* LISTS */
+        ul.check-list { list-style: none; margin-bottom: 2rem; }
+        ul.check-list li { 
+            position: relative; 
+            padding-left: 2rem; 
+            margin-bottom: 0.75rem; 
+            color: var(--color-gray-light); 
+        }
+        ul.check-list li::before { 
+            content: "→"; 
+            position: absolute; 
+            left: 0; 
+            color: var(--color-riptide); 
+        }
+
+        /* TIMELINE */
+        .timeline-item { 
+            border-left: 2px solid var(--color-riptide); 
+            padding-left: 2rem; 
+            margin-bottom: 3rem; 
+            position: relative; 
+        }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -6px; top: 0; 
+            width: 10px; height: 10px; background: var(--color-ebony); 
+            border: 2px solid var(--color-riptide); border-radius: 50%;
+        }
+        .timeline-phase { 
+            display: inline-block; 
+            background: rgba(145, 235, 199, 0.1); 
+            color: var(--color-riptide); 
+            padding: 4px 8px; 
+            font-size: 0.8rem; 
+            font-family: monospace; 
+            margin-bottom: 0.5rem; 
+        }
+
+        /* HERO */
+        .hero-section { padding-top: 6rem; padding-bottom: 6rem; min-height: 70vh; display: flex; flex-direction: column; justify-content: center; }
+        .hero-meta { margin-top: 2rem; padding: 1rem; border-top: 1px solid var(--color-border); display: inline-flex; gap: 2rem; }
+        .hero-meta-item { display: flex; flex-direction: column; }
+        .hero-meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--color-gray-medium); }
+        .hero-meta-value { color: var(--color-riptide); font-weight: 600; }
+
+        footer { padding: 4rem 0; color: var(--color-gray-medium); font-size: 0.85rem; border-top: 1px solid var(--color-border); margin-top: 4rem; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.75rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-bar">
+            <div class="logo">VALVE<span>.</span>STRATEGY</div>
+            <div class="toc-btn" onclick="document.getElementById('exec_summary').scrollIntoView({behavior: 'smooth'})">2026 High-Fidelity Revenue</div>
+        </div>
+    </header>
+
+    <!-- 1. COVER SECTION -->
+    <section id="cover" class="hero-section">
+        <div class="container">
+            <h4>Valve (post-acquisition of Advance B2B)</h4>
+            <h1>Valve 2026:<br>High-Fidelity Revenue</h1>
+            <h3 style="color:var(--color-gray-light); font-weight:300; max-width: 600px;">
+                Introduction to the Valve 2026 High-Fidelity Revenue Strategy. Puts profitable growth and integration before expansion.
+            </h3>
+            
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Time Horizon</span>
+                    <span class="hero-meta-value">2025 Q4 - 2026 End</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Key Constraint</span>
+                    <span class="hero-meta-value">Liquidity-First</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Version</span>
+                    <span class="hero-meta-value">v2.0</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; max-width: 800px; opacity: 0.8;">
+                <p><strong>Context:</strong> This document outlines the strategic integration and growth plan following Valve's acquisition of Advance B2B. It pivots the organization from a generalist agency model to a specialized 'High-Fidelity Revenue' partner.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. EXECUTIVE SUMMARY -->
+    <section id="exec_summary">
+        <div class="container">
+            <h2>Executive Summary</h2>
+            <div class="grid-2">
+                <div>
+                    <p class="summary-text" style="font-size: 1.25rem; color: var(--color-white); margin-bottom: 2rem;">
+                        High-level overview prioritizing EBITDA and the new High-Fidelity value proposition.
+                    </p>
+                    <p>Valve is positioned to claim the European market for <strong>High-Fidelity Revenue</strong>—fusing HubSpot Elite architecture with cinematic-grade storytelling to prevent the 'signal loss' that plagues complex B2B sales cycles. However, our current internal silos mirror the very disconnect we aim to solve for clients.</p><p>For 2026, <strong>EBITDA takes precedence over scale</strong>. We will not pursue empty revenue. Instead, we will Engineer Revenue through:</p><ul class="check-list"><li><strong>The Data Bridge:</strong> Connecting Creative and Tech workflows via a unified BI layer (not a forced tool merger) to preserve velocity while gaining visibility.</li><li><strong>Productized Rescue Missions:</strong> Deploying standardized Technical Audits to penetrate UK/French markets, positioning Valve as the specialist for complex implementation failures.</li><li><strong>Liquidity Gates:</strong> Making international expansion strictly conditional on meeting H1 financial triggers.</li></ul>
+                </div>
+                <div style="display:flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="card">
+                        <h4>North Star</h4>
+                        <p style="font-size: 1.2rem; font-weight: 600; color: white;">EBITDA Margin & Net Revenue Retention (NRR)</p>
+                    </div>
+                    <div class="card">
+                        <h4>Strategic Pivot</h4>
+                        <p>From 'Full Service' to 'High-Fidelity Revenue'</p>
+                    </div>
+                    <div class="kpi-tile">
+                        <span class="kpi-label">2026 EBITDA Target</span>
+                        <span class="kpi-value">>7%</span>
+                        <span class="kpi-label">Stabilized Cash Flow</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. COMPANY OVERVIEW -->
+    <section id="company_overview_business_context">
+        <div class="container">
+            <h2>Company & Business Context</h2>
+            <div class="grid-2">
+                <div>
+                     <p><strong>Business Model:</strong> Hybrid Agency/Consultancy. Revenue is derived from Project-based creative/web executions and Recurring Revenue (MaaS/HubSpot Support). The integration of Advance B2B offers a path to higher recurring revenue, but introduces short-term operational complexity.</p><p><strong>Current Situation:</strong> Est. 2025 Revenue is ~9.0M€ with EBITDA (4.4%) lagging behind the 7.1% target. Cash flow is the primary constraint. We are essentially functioning as two distinct entities; the immediate priority is optimizing utilization across these units to free up working capital for growth.</p>
+                </div>
+                <div class="grid-2" style="gap: 1rem; align-content: start;">
+                    <div class="kpi-tile">
+                        <span class="kpi-value">~9.0M€</span>
+                        <span class="kpi-label">2025 Est. Revenue</span>
+                    </div>
+                    <div class="card">
+                        <h4>Constraint</h4>
+                        <p>Tight cash flow requires immediate efficiency gains.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Structure</h4>
+                        <p>Hybrid Project/Retainer model.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MARKET OVERVIEW -->
+    <section id="market_overview_trends">
+        <div class="container">
+            <h2>Market Overview & Trends</h2>
+            <p style="margin-bottom: 2rem;">The bifurcation of the agency market and the 'High-Fidelity Gap'.</p>
+            <div style="margin-bottom: 3rem;">
+                <p>The European B2B landscape is sharply divided. <strong>Pure-Play RevOps Consultancies</strong> (e.g., Avidly) offer excellent data architecture but 'text-based' brand experiences. <strong>Creative Agencies</strong> offer high emotion but lack the technical infrastructure to prove ROI.</p><p><strong>The High-Fidelity Gap:</strong> As B2B products become more complex (Deep Tech, Industrial), 'Brand' and 'Tech' can no longer exist in vacuum. Buyers need cinematic visualization to <em>understand</em> the product and robust CRM logic to <em>buy</em> it. Valve's competitive advantage lies in closing this gap—providing the signal fidelity of a production house with the data integrity of an Elite HubSpot partner.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>Trend</h4>
+                    <p>Convergence of Cinematic Experience and Sales Tech</p>
+                </div>
+                <div class="card">
+                    <h4>Competitors</h4>
+                    <p>Avidly (Tech-strong, Creative-weak), Nordic Morning (Generalist)</p>
+                </div>
+                <div class="card">
+                    <h4>Opportunity</h4>
+                    <p>The 'High-Fidelity' gap in complex B2B</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ICP & PERSONAS -->
+    <section id="icp_personas">
+        <div class="container">
+            <h2>Ideal Customer Profile</h2>
+            <div class="grid-2" style="margin-bottom: 3rem;">
+                <div>
+                    <h3>Primary Segment</h3>
+                    <p>Mid-to-Large B2B Enterprises (Revenue 10M€+) with high technical complexity or intangible products (SaaS, Industrial, Professional Services).</p>
+                </div>
+                <div>
+                    <h3>Secondary Segment</h3>
+                    <p>'Rescue' accounts—organizations with failed HubSpot implementations needing architectural remediation.</p>
+                </div>
+            </div>
+            <h3>Key Personas</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>The Modern CMO</h4>
+                    <p>Needs to prove ROI to the CFO but refuses to sacrifice brand aesthetics.</p>
+                </div>
+                <div class="card">
+                    <h4>The CSO (Sales)</h4>
+                    <p>Frustrated by 'pretty' leads that don't convert. Wants data hygiene and pipeline visibility.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CURRENT STATE -->
+    <section id="current_state_marketing_sales">
+        <div class="container">
+            <h2>Current Marketing & Sales State</h2>
+            <div style="margin-bottom: 3rem;">
+                <p><strong>Strengths:</strong> Strong portfolio diversity (AI to VFX), HubSpot Elite status, reputable brand in Finland. <br><strong>Weaknesses:</strong> Data architecture is fragmented. Sales efforts are siloed by business unit (Creative sells Creative, Tech sells Tech), leading to missed cross-sell opportunities and a lower share of wallet.</p><p><strong>Performance:</strong> Gross Profit is stable but under target. New business is active, but Client Coverage Index is low, indicating we are acting as a vendor of parts rather than a strategic partner.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>Gap</h4>
+                    <p>Cross-selling is reactive, not structural</p>
+                </div>
+                <div class="card">
+                    <h4>Asset</h4>
+                    <p>Elite Partner Status</p>
+                </div>
+                <div class="card">
+                    <h4>Risk</h4>
+                    <p>Churn due to fragmented service delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. DIAGNOSIS -->
+    <section id="key_insights_diagnosis">
+        <div class="container">
+            <h2>Problem Diagnosis</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>The Mirror Effect</h3>
+                    <p><strong>The Brand-to-Revenue Disconnect:</strong> The core problem is not merely that Valve has internal silos. The problem is that these silos mirror the exact failure mode of our clients. B2B enterprises fail because they disconnect their Brand Promise (Creative) from their Customer Journey (CRM).</p>
+                </div>
+                <div class="card">
+                    <h4>Strategic Insight</h4>
+                    <p>We cannot sell 'integration' if we are not integrated. By solving the 'High-Fidelity' gap internally—connecting our VFX capabilities directly to HubSpot triggers—we productize the solution to our clients' biggest pain point: the loss of signal between marketing and sales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. STRATEGIC OBJECTIVES -->
+    <section id="strategic_objectives">
+        <div class="container">
+            <h2>Strategic Objectives (2026)</h2>
+            <div style="margin-bottom: 3rem;">
+                <p><strong>Financial:</strong> Achieve 10.5 M€ GP and 750 k€ EBITDA (7.1%) in 2026. <br><strong>Operational:</strong> Drive EBITDA primarily through <strong>Resource Utilization (>75%)</strong> and cost synergies. Top-line growth is secondary to margin expansion in H1.</p><p><strong>Customer:</strong> Increase Net Revenue Retention (NRR) to >100% by standardizing the 'Unified Retainer' model.</p>
+            </div>
+            <div class="grid-3">
+                <div class="kpi-tile">
+                    <span class="kpi-label">Goal 1</span>
+                    <span class="kpi-value" style="font-size: 1.5rem;">Profitable Growth</span>
+                    <span class="kpi-label">Utilization > Scale</span>
+                </div>
+                <div class="kpi-tile">
+                    <span class="kpi-label">Goal 2</span>
+                    <span class="kpi-value" style="font-size: 1.5rem;">Unified Ops</span>
+                    <span class="kpi-label">One Culture</span>
+                </div>
+                <div class="kpi-tile">
+                    <span class="kpi-label">Goal 3</span>
+                    <span class="kpi-value" style="font-size: 1.5rem;">NRR > 100%</span>
+                    <span class="kpi-label">Customer Retention</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. BRAND POSITIONING -->
+    <section id="brand_positioning_value_prop">
+        <div class="container">
+            <h2>Brand Positioning</h2>
+            <div class="card" style="margin-bottom: 3rem; border-left-width: 6px;">
+                <h3 style="margin-top:0;">Positioning Statement</h3>
+                <p style="font-size: 1.25rem; color: white;">For B2B enterprises where technical complexity stifles brand appeal, Valve is the partner for <strong>High-Fidelity Revenue</strong>. We fuse HubSpot Elite architecture with cinematic-grade storytelling.</p>
+            </div>
+            <div class="grid-3">
+                <div>
+                    <h3>The Promise</h3>
+                    <p>Zero Signal Loss. Unlike hiring separate agencies, Valve ensures the emotional resonance of the brand survives the transition into the hard logic of the CRM.</p>
+                </div>
+                <div>
+                    <h3>Differentiation</h3>
+                    <ul class="check-list">
+                        <li><strong>Signal Fidelity:</strong> Creative assets engineered to trigger data points.</li>
+                        <li><strong>Nordic Integrity:</strong> Radical transparency in a market of opaque billing.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Tone</h4>
+                    <p>Revenue Engineering, not just 'Marketing'.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. MESSAGING -->
+    <section id="messaging_narrative_framework">
+        <div class="container">
+            <h2>Messaging Framework</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Narrative Arc</h3>
+                    <p><strong>"Don't let your Brand die in the CRM."</strong></p>
+                    <p>Most B2B companies build a Ferrari of a brand and park it in a garage of a CRM. Valve connects the engine to the chassis.</p>
+                </div>
+                <div>
+                    <h3>Key Themes</h3>
+                    <ul class="check-list">
+                        <li><strong>Zero Data Loss:</strong> Every creative asset is trackable and attributable.</li>
+                        <li><strong>Cinematic Logic:</strong> High-end production used to force differentiation in crowded stacks.</li>
+                        <li><strong>The Efficiency of Trust:</strong> Transparent operations that reduce vendor management overhead.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. CHANNEL STRATEGY -->
+    <section id="channel_strategy_overview">
+        <div class="container">
+            <h2>Channel Strategy</h2>
+            <p>Moving from broad awareness to targeted ABM and Partner-Led Growth.</p>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>Primary</h4>
+                    <h3>HubSpot Ecosystem</h3>
+                    <p>Active relationship management with Channel Account Managers (CAMs) in UK/FR.</p>
+                </div>
+                <div class="card">
+                    <h4>Secondary</h4>
+                    <h3>Direct Outbound (ABM)</h3>
+                    <p>Targeted ABM lists focusing on 'Technical Health' audits.</p>
+                </div>
+                <div class="card">
+                    <h4>Tertiary</h4>
+                    <h3>Client Expansion</h3>
+                    <p>Structured cross-selling to existing accounts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. TACTICS -->
+    <section id="channel_by_channel_strategy">
+        <div class="container">
+            <h2>Tactical Plays</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>Play 1: Rescue Missions</h4>
+                    <p>Position Valve as the 'Rescue Mission' squad for UK/FR CAMs. When a standard implementation fails, they call Valve.</p>
+                </div>
+                <div class="card">
+                    <h4>Play 2: Tech Health Audits</h4>
+                    <p>Equip sales with the 'Technical Health Audit' as a low-barrier wedge offering for Direct Sales.</p>
+                </div>
+                <div class="card">
+                    <h4>Play 3: Expert Debates</h4>
+                    <p>Use employee advocacy on LinkedIn to debate 'Brand vs. Data', showcasing our unified expertise.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. LEAD MANAGEMENT -->
+    <section id="lead_management_sales_alignment">
+        <div class="container">
+            <h2>Sales Alignment</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Preventing 'Vaporware'</h3>
+                    <p><strong>The Gap:</strong> Risk of sales selling capabilities delivery cannot execute.</p>
+                    <p><strong>The Fix:</strong> Implement a unified Deal Stage pipeline. Crucially, mandate a <strong>Solution Architect Review</strong> for all cross-unit deals >10k€. This ensures we only sell what we can deliver with high fidelity.</p>
+                </div>
+                <div class="card">
+                    <h4>Key Protocol</h4>
+                    <p>Mandatory Technical Sign-off for deals >10k€.</p>
+                    <h4 style="margin-top:1rem;">Metric</h4>
+                    <p>Cross-Sell Defect Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 14. CONTENT THEMES -->
+    <section id="content_campaign_themes">
+        <div class="container">
+            <h2>Content Themes</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>Theme 1</h4>
+                    <h3>The Unified Revenue Engine</h3>
+                    <p>Explaining the mechanics of connecting Brand and CRM.</p>
+                </div>
+                <div class="card">
+                    <h4>Theme 2</h4>
+                    <h3>Practical AI</h3>
+                    <p>Showcasing Valve's AI unit capabilities applied to real marketing problems.</p>
+                </div>
+                <div class="card">
+                    <h4>Campaign</h4>
+                    <h3>'The Hidden Cost of Silos'</h3>
+                    <p>Targeting the C-suite, illustrating the financial leakage caused by disconnected agencies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 15. PLG -->
+    <section id="product_led_growth_motions">
+        <div class="container">
+            <h2>Productized Services (PLG)</h2>
+            <p>Leveraging productized services to shorten sales cycles and lower CAC in new markets.</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Priority 1 (Immediate)</h4>
+                    <h3>The Technical Audit</h3>
+                    <p>A standardized, fixed-price audit of a prospect's HubSpot portal. This is our primary 'land' motion for UK/France.</p>
+                </div>
+                <div class="card" style="opacity: 0.7;">
+                    <h4>Priority 2 (Definition Phase)</h4>
+                    <h3>eComms</h3>
+                    <p>In Q1/Q2, we will scope the 'eComms' offering (Commerce + Comms), but it will not be actively sold until it is strictly defined.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 16. ROADMAP -->
+    <section id="execution_roadmap">
+        <div class="container">
+            <h2>Execution Roadmap</h2>
+            <div style="border-left: 1px solid var(--color-border); padding-left: 2rem; margin-top: 3rem;">
+                <div class="timeline-item">
+                    <span class="timeline-phase">Phase 1: Q4 2025 - Q1 2026</span>
+                    <h3>The BI Bridge & Cash Stabilization</h3>
+                    <p>Focus on Cash Flow. We will <em>connect</em> Monday.com and HubSpot data via a BI layer rather than forcing a disruptive tool migration. This stabilizes visibility without stalling billing.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-phase">Phase 2: Q2 2026</span>
+                    <h3>Operational Convergence</h3>
+                    <p>Standardize Deal Stages and launch cross-sell pilots.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-phase">Phase 3: H2 2026</span>
+                    <h3>Gated Expansion</h3>
+                    <p>Entry into UK/France is strictly conditional on achieving H1 EBITDA targets and liquidity thresholds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 17. RESOURCES -->
+    <section id="resources_operating_model">
+        <div class="container">
+            <h2>Operating Model</h2>
+            <div class="grid-2">
+                <div>
+                    <p><strong>Operating Model:</strong> To prevent burnout and margin erosion, we split the commercial and delivery responsibilities.</p>
+                    <ul class="check-list">
+                        <li><strong>Client Lead (Commercial):</strong> Owns the relationship, strategy, and cross-sell quotas.</li>
+                        <li><strong>MaaS Lead (Delivery):</strong> Owns execution, quality control, and resource management.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Tool Strategy</h4>
+                    <h3>'Connect, Don't Merge'</h3>
+                    <p>Maintain Monday.com for Creative and HubSpot for Tech in the short term, unified by the BI Bridge.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 18. KPIs -->
+    <section id="measurement_kpis">
+        <div class="container">
+            <h2>Measurement & KPIs</h2>
+            <div class="grid-3">
+                <div class="kpi-tile">
+                    <span class="kpi-label">Financial</span>
+                    <span class="kpi-value">750k€</span>
+                    <span class="kpi-label">EBITDA Target</span>
+                </div>
+                <div class="kpi-tile">
+                    <span class="kpi-label">Growth</span>
+                    <span class="kpi-value">>100%</span>
+                    <span class="kpi-label">Net Revenue Retention</span>
+                </div>
+                <div class="kpi-tile">
+                    <span class="kpi-label">Gate</span>
+                    <span class="kpi-value">Trigger</span>
+                    <span class="kpi-label">Cash-on-Hand for Expansion</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 19. EXPERIMENTS -->
+    <section id="experimentation_plan">
+        <div class="container">
+            <h2>Experimentation Plan</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Experiment 1</h4>
+                    <h3>Internal 'Shadow' Pitching</h3>
+                    <p>Sales reps pitch cross-service offerings to internal Delivery Leads before client rollout to ensure technical accuracy.</p>
+                </div>
+                <div class="card">
+                    <h4>Experiment 2</h4>
+                    <h3>UK Market 'Smoke Test'</h3>
+                    <p>Run a low-budget LinkedIn campaign offering the 'Technical Health Audit' to measure CAC and lead quality before hiring local staff.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 20. RISKS -->
+    <section id="risk_assessment_mitigation">
+        <div class="container">
+            <h2>Risk Assessment</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h4 style="color:#ff6b6b;">Risk: Liquidity Trap</h4>
+                    <p>Launching UK/FR operations without reserves could trigger a cash crisis.</p>
+                    <p style="margin-top:1rem; font-size:0.9rem;"><strong>Mitigation:</strong> Strict financial gates; expansion is paused if EBITDA targets are missed.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color:#ff6b6b;">Risk: Cross-Sell Misalignment</h4>
+                    <p>Selling 'vaporware' damages reputation.</p>
+                    <p style="margin-top:1rem; font-size:0.9rem;"><strong>Mitigation:</strong> Mandatory Solution Architect sign-off on complex deals.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color:#ff6b6b;">Risk: Operational Paralysis</h4>
+                    <p>Forced tool migration slows billing.</p>
+                    <p style="margin-top:1rem; font-size:0.9rem;"><strong>Mitigation:</strong> The 'BI Bridge' strategy allows teams to keep working in preferred tools.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 21. SUMMARY -->
+    <section id="summary_recommendations">
+        <div class="container">
+            <h2>Summary of Key Recommendations</h2>
+            <div class="card" style="border-left-width: 6px;">
+                <ul class="check-list">
+                    <li><strong>Prioritize Cash & EBITDA:</strong> H1 is about efficiency. Utilization must exceed 75%.</li>
+                    <li><strong>Build the Data Bridge:</strong> Implement the BI layer immediately to connect Monday and HubSpot data.</li>
+                    <li><strong>Launch 'Rescue Missions':</strong> Activate the HubSpot Partner channel with the Audit/Rescue offering to test UK/FR markets.</li>
+                    <li><strong>Gate the Expansion:</strong> Do not hire internationally until the Liquidity Trigger is met.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 22. APPENDICES -->
+    <section id="appendices">
+        <div class="container">
+            <h2>Appendices</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Appendix A</h4>
+                    <h3>2026 Draft Budget</h3>
+                    <p>[Placeholder: Detailed breakdown of the 10.5M€ GP and 750k€ EBITDA targets.]</p>
+                </div>
+                <div class="card">
+                    <h4>Appendix B</h4>
+                    <h3>Tech Stack Diagram</h3>
+                    <p>[Placeholder: Visualizing the 'BI Bridge' connecting Monday.com and HubSpot.]</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p style="margin:0;">&copy; 2025 Valve Strategy Document. Confidential.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
